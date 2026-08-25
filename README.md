@@ -119,10 +119,10 @@ If you use this code or the results in your research, please cite our paper:
 
 ```bibtex
 @article{your-paper,
-  title={Predicting Student Dropout and Academic Success with Machine Learning and Conformal Prediction},
-  author={Your Name and Co-authors},
+  title={Quantifying Predictive Uncertainty in Student Academic Outcomes: A Conformal Prediction Framework},
+  author={Kazi Sabbir Ahmad Nahin},
   journal={Journal Name},
-  year={2025},
+  year={2026},
   doi={...}
 }
 ```
@@ -143,5 +143,5 @@ This project is licensed under the MIT License – see the [LICENSE](LICENSE) fi
 
 ## 📧 Contact
 
-For any questions, please open an issue or contact [your.email@example.com](mailto:your.email@example.com).
+For any questions, please open an issue or contact [sabbirahmadnahin@gmail.com](mailto:sabbirahmadnahin@gmail.com).
 ```
