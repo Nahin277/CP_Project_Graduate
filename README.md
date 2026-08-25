@@ -16,35 +16,6 @@ The project demonstrates how to:
 - Use feature selection (Boruta and Lasso) to identify the most influential predictors.
 - Generate publication‑ready figures (SHAP summaries, feature importance, conformal coverage/set‑size plots with error bars).
 
----
-
-## 📁 Repository Structure
-
-```
-.
-├── data/
-│   └── data.csv                            # Raw dataset (download automatically)
-├── notebooks/
-│   └── CP_Project_Graduate.ipynb           # Complete Colab notebook
-├── scripts/
-│   └── pipeline.py                         # Standalone Python script (optional)
-├── results/
-│   ├── baseline_2class.csv                 # Baseline metrics for binary classification
-│   ├── baseline_3class.csv                 # Baseline metrics for multiclass classification
-│   ├── conformal_aggregated.csv            # Conformal prediction metrics (mean & std)
-│   └── figures/                            # All generated figures
-│       ├── shap_summary_2class.png
-│       ├── shap_summary_3class.png
-│       ├── feature_selection_importance_2class.png
-│       ├── feature_selection_counts.png
-│       ├── conformal_coverage_errorbars.png
-│       └── conformal_setsize_errorbars.png
-├── README.md                               # This file
-└── LICENSE                                 # MIT License
-```
-
----
-
 ## 📊 Dataset
 
 We use the **Predict Students' Dropout and Academic Success** dataset from the UCI Machine Learning Repository ([link](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success)).
