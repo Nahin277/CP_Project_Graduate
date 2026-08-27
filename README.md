@@ -1,147 +1,62 @@
-```markdown
 # Student Dropout Prediction with Conformal Prediction
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+This repository contains the code for the paper: **"Quantifying Predictive Uncertainty in Student Academic Outcomes: A Conformal Prediction Framework"** .
 
-This repository contains the complete code and results for the research paper:
+We use machine learning + conformal prediction to predict student dropout, enrollment, and graduation—while also quantifying how much we can trust each prediction.
 
-**"Predicting Student Dropout and Academic Success with Machine Learning and Conformal Prediction"**
+---
 
-The project demonstrates how to:
+## What This Project Does
 
-- Build and evaluate machine learning models (Logistic Regression, SVM, Neural Network, Random Forest, XGBoost, LightGBM) for predicting student dropout and academic success.
-- Quantify prediction uncertainty using **split‑conformal prediction** with repeated random splits to obtain robust error bars.
-- Use feature selection (Boruta and Lasso) to identify the most influential predictors.
-- Generate publication‑ready figures (SHAP summaries, feature importance, conformal coverage/set‑size plots with error bars).
+- Trains **6 ML models** (Logistic Regression, SVM, Neural Network, Random Forest, XGBoost, LightGBM)
+- Uses **Boruta + Lasso** for feature selection
+- Applies **split-conformal prediction** to give prediction sets with coverage guarantees
+- Generates **publication-ready figures** (SHAP, ROC curves, coverage/set-size plots)
 
-## 📊 Dataset
+---
 
-We use the **Predict Students' Dropout and Academic Success** dataset from the UCI Machine Learning Repository ([link](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success)).
+## Dataset
 
-- **4,424** student records
-- **36** features (demographic, socioeconomic, macroeconomic, and academic performance)
+We use the **Predict Students' Dropout and Academic Success** dataset from UCI.
+
+- **4,424** students
+- **36** features (demographic, socioeconomic, academic, macroeconomic)
 - **Target:** `Graduate`, `Enrolled`, or `Dropout`
 
-Preprocessing includes:
-- Domain recoding of categorical variables (e.g., qualifications, occupations)
-- Imputation of missing values (median/mode)
-- Feature engineering (e.g., average grade, approval rate, financial stress)
-- Standard scaling (for linear models) and ordinal encoding (for tree‑based models)
-
 ---
 
-## 🧠 Methodology
+## Quick Start
 
-### Models
-Six classifiers are trained and evaluated:
-- Logistic Regression
-- Support Vector Machine (SVM) with RBF kernel
-- Neural Network (MLP)
-- Random Forest
-- XGBoost
-- LightGBM
+### Run on Google Colab (Recommended)
 
-### Feature Selection
-- **Boruta** (Random Forest based) – identifies all relevant features.
-- **Lasso** (L1‑regularized logistic regression) – selects features with non‑zero coefficients.
+Open the notebook in Colab and run all cells. Everything installs automatically.
 
-### Evaluation
-- **Baseline metrics** – accuracy, balanced accuracy, F1‑macro, ROC‑AUC, log loss (single split).
-- **Conformal Prediction** – split‑conformal with repeated random splits (N=5) to compute:
-  - Empirical coverage
-  - Average prediction set size
-  - Singleton rate
-  - Point accuracy
-  - Standard deviations for error bars
+### Run Locally
 
-### Visualisation
-- SHAP summary plots for the best models (LightGBM for 2‑class, Random Forest for 3‑class).
-- Feature importance bars colored by selection status.
-- Calibration and efficiency plots with error bars.
-- Feature selection count bar chart.
-
----
-
-## 📈 Results Summary
-
-### Best Models
-| Target        | Best Model      | Accuracy | F1‑macro | ROC‑AUC |
-|---------------|-----------------|----------|----------|---------|
-| 2‑class (Graduate vs Dropout) | LightGBM | 0.9028 | 0.8959 | 0.9321 |
-| 3‑class (Graduate, Enrolled, Dropout) | Random Forest | 0.8072 | 0.7354 | 0.9189 |
-
-### Conformal Prediction (95% confidence)
-| Target        | Model      | Coverage (mean ± std) | Avg. Set Size |
-|---------------|------------|------------------------|---------------|
-| 2‑class       | LightGBM   | 0.932 ± 0.003          | 1.10 ± 0.01   |
-| 3‑class       | Random Forest | 0.962 ± 0.005       | 1.85 ± 0.02   |
-
-*(Detailed results can be found in the CSV files.)*
-
----
-
-## 🚀 Usage
-
-### Option 1: Run the Colab Notebook (Recommended)
-1. Open the notebook [`CP_Project_Graduate.ipynb`](notebooks/CP_Project_Graduate.ipynb) in Google Colab.
-2. Execute all cells – it will automatically install dependencies, download the dataset, run the pipeline, and generate all results and figures.
-3. The figures and CSV files will be saved to your Google Drive (you will be prompted to mount).
-
-### Option 2: Run Locally
 ```bash
-# Clone the repository
 git clone https://github.com/Nahin277/CP_Project_Graduate.git
 cd CP_Project_Graduate
-
-# Install dependencies
-pip install -r requirements.txt   # (create one if needed)
-
-# Run the pipeline script
+pip install -r requirements.txt
 python scripts/pipeline.py
 ```
-
 ### Dependencies
+
 - Python ≥ 3.8
-- numpy, pandas, matplotlib, seaborn
-- scikit‑learn
+- numpy, pandas, scikit-learn
 - xgboost, lightgbm
-- shap
+- matplotlib, seaborn, shap
 - boruta
-- (full list in `requirements.txt`)
+
+Full list in `requirements.txt`.
 
 ---
 
-## 📝 Citation
+## Contact
 
-If you use this code or the results in your research, please cite our paper:
-
-```bibtex
-@article{your-paper,
-  title={Quantifying Predictive Uncertainty in Student Academic Outcomes: A Conformal Prediction Framework},
-  author={Kazi Sabbir Ahmad Nahin},
-  journal={Journal Name},
-  year={2026},
-  doi={...}
-}
-```
+Open an issue or email: [sabbirahmadnahin@gmail.com](mailto:sabbirahmadnahin@gmail.com)
 
 ---
 
-## 🤝 Contributing
+## License
 
-Contributions are welcome! Feel free to open issues or submit pull requests for improvements.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
-
----
-
-## 📧 Contact
-
-For any questions, please open an issue or contact [sabbirahmadnahin@gmail.com](mailto:sabbirahmadnahin@gmail.com).
-```
+MIT License – see [LICENSE](LICENSE) file.
